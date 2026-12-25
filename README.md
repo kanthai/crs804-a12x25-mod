@@ -4,6 +4,8 @@
 
 **Print files on MakerWorld:** https://makerworld.com/en/models/3619105-mikrotik-crs804-4ddq-fan-mod
 
+**Step-by-step build with photos and video:** [@satgeze's build thread on X](https://x.com/satgeze/status/2131859654758330430) (see [Community build](#community-build))
+
 The CRS804-4DDQ (4 × 400G, popular for clustering NVIDIA DGX Spark / GB10 boxes) cools its switch chip with two
 40 × 40 × 28 mm Delta FFB0412UHN fans (18,500 rpm, 58.5 dB(A) at full speed). They are loud, and RouterOS can only
 bend the fan curve a little (`fan-full-speed-temp` is capped at 65 °C).
@@ -63,6 +65,21 @@ The fan plugs into the **original MikroTik connectors**, so **RouterOS still con
 | Plugs from the switch side: original connectors on the standoffs | Installed |
 |---|---|
 | ![plugs](docs/photos/02-plugs-and-connectors.jpg) | ![installed](docs/photos/04-installed-fan.jpg) |
+
+### Community build
+Sat Grewal ([@satgeze](https://x.com/satgeze)) built this mod for a DGX Spark cluster and documented it with photos and
+video. Start at the [first post](https://x.com/satgeze/status/2131859654758330430), or jump to a step:
+
+- [Parts overview (video)](https://x.com/satgeze/status/2131859659086840062)
+- [Splitting and joining the extension cables](https://x.com/satgeze/status/2131948653166391503)
+- [Terminals into the MikroTik connectors, connectors onto the printed part](https://x.com/satgeze/status/2131950321866100764)
+- [Closing up the adapter (video)](https://x.com/satgeze/status/2131951679558053964)
+- [First power-on (video)](https://x.com/satgeze/status/2131952214671540309)
+- [Checking temperature and fan status in RouterOS](https://x.com/satgeze/status/2131953344386363565)
+
+Two things to know from that build:
+- The side cable port was too small for the fan extension's male plug, so it had to be trimmed by hand.
+- `fan-state` only showed OK after the adapter was pushed further in. If yours reports a fault, check that it is fully seated.
 
 ## Wiring — no soldering on the switch side
 ![wiring](docs/wiring.svg)
